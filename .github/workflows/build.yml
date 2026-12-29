@@ -1,0 +1,18 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - name: Unzip and build
+        run: |
+          ZIP=$(ls GamerStealFrost*.zip | tail -n 1)
+          unzip -o "$ZIP"
+          mvn -B -f GamerStealFrost/pom.xml clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GamerStealFrost
+          path: GamerStealFrost/target/GamerStealFrost-*.jar
